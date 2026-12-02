@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Admin – Sweet Royal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+<style>
+.adm{padding:3rem 0 5rem}.adm h1{font-size:clamp(2.2rem,5vw,3.2rem);color:var(--wine)}
+.login{max-width:380px;margin:3rem auto;background:var(--paper);border:1px solid var(--gold);padding:2rem;border-radius:var(--r)}
+.bar{display:flex;gap:.8rem;flex-wrap:wrap;margin:1.5rem 0;position:sticky;top:72px;z-index:5;background:var(--cream);padding:.8rem 0;border-bottom:1px solid rgba(91,16,32,.2)}
+.item{display:grid;grid-template-columns:96px 1fr;gap:1rem;background:var(--paper);border:1px solid rgba(200,160,74,.6);border-radius:var(--r);padding:1rem;margin-bottom:1rem}
+.item .t{width:96px;height:96px;border:1px solid rgba(200,160,74,.6);border-radius:var(--r);overflow:hidden}.item .t svg,.item .t img{width:100%;height:100%;object-fit:cover}
+.cols{display:grid;grid-template-columns:2fr 1fr 110px;gap:.7rem}
+.item .field{margin:0}.item label{font-size:.85rem;color:var(--muted)}
+.item .row2{display:grid;gap:.7rem;margin-top:.7rem}
+.item .acts{display:flex;gap:1rem;align-items:center;justify-content:space-between;margin-top:.7rem}
+.chk{display:flex;gap:.5rem;align-items:center}.chk input{width:auto}
+.del{background:none;border:1px solid #b3122a;color:#b3122a;border-radius:var(--r);padding:.4rem .9rem;cursor:pointer}
+.del:hover{background:#fbe3e6}
+.msg{padding:.8rem 1rem;border-radius:var(--r);margin:1rem 0}.msg.ok{background:#e6f1df;border:1px solid #4d7a35;color:#2d5019}
+@media(max-width:700px){.item{grid-template-columns:1fr}.cols{grid-template-columns:1fr 1fr}.cols .field:first-child{grid-column:1/-1}}
+</style>
+</head>
+<body>
+<header class="site"><div class="wrap">
+ <a class="logo" href="/"><svg aria-hidden="true" viewBox="0 0 100 100"><circle cx="50" cy="50" r="47" fill="#33070f" stroke="#c8a04a" stroke-width="3"/><path d="M27 58 L31 33 L42 46 L50 28 L58 46 L69 33 L73 58Z" fill="#ecd596"/></svg><span><b>Sweet Royal</b><small>Admin</small></span></a>
+ <nav><a href="/">Zum Shop</a><button class="cartbtn" id="logout" hidden type="button">Abmelden</button></nav>
+</div></header>
+
+<main class="wrap adm">
+ <form class="login" id="login">
+  <h1>Anmelden</h1>
+  <div class="field" style="margin-top:1rem"><label for="pw">Admin-Passwort</label><input id="pw" type="password" autocomplete="current-password" required></div>
+  <div class="alert" id="loginErr" role="alert" hidden></div>
+  <button class="btn block" type="submit">Anmelden</button>
+ </form>
+
+ <section id="panel" hidden>
+  <h1>Produkte & Preise</h1>
+  <div class="bar">
+   <button class="btn" id="save" type="button">Änderungen speichern</button>
+   <button class="btn ghost" id="add" type="button">Neues Produkt</button>
+   <button class="btn ghost" id="reset" type="button">Auf Standard zurücksetzen</button>
+  </div>
+  <div class="msg ok" id="ok" role="status" hidden></div>
+  <div class="alert" id="err" role="alert" hidden></div>
+  <div id="list"></div>
+  <datalist id="cats"></datalist>
+ </section>
+</main>
+
+<script src="/art.js"></script>
+<script>
+(() => {
+  const $ = (s) => document.querySelector(s);
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  let pw = sessionStorage.getItem("sr-admin") || "", list = [], dirty = false;
+
+  const api = async (method, body) => {
+    const r = await fetch("/api/products", { method, headers: { "x-admin-password": pw, "content-type": "application/json" }, body: body ? JSON.stringify(body) : undefined });
+    let d = null; try { d = await r.json(); } catch {}
+    if (!r.ok) { const e = new Error((d && d.error) || `Fehler ${r.status}`); e.status = r.status; throw e; }
+    return d;
+  };
+  const note = (el, msg) => { $("#ok").hidden = $("#err").hidden = true; if (msg) { $(el).textContent = msg; $(el).hidden = false; } };
+
+  async function enter() {
+    try { list = await api("GET"); } catch (e) {
+      sessionStorage.removeItem("sr-admin");
+      $("#login").hidden = false; $("#panel").hidden = $("#logout").hidden = true;
+      if (pw) { $("#loginErr").textContent = e.message; $("#loginErr").hidden = false; }
+      return;
+    }
+    $("#login").hidden = true; $("#panel").hidden = $("#logout").hidden = false; render();
+  }
+
+  function render() {
+    $("#cats").innerHTML = [...new Set(list.map((p) => p.category))].map((c) => `<option value="${esc(c)}">`).join("");
+    $("#list").innerHTML = list.map((p, i) => `
+      <div class="item" data-i="${i}">
+        <div class="t">${p.image ? `<img src="${esc(p.image)}" alt="">` : srArt(p)}</div>
+        <div>
+          <div class="cols">
+            <div class="field"><label>Name</label><input data-k="name" value="${esc(p.name)}" maxlength="120"></div>
+            <div class="field"><label>Kategorie</label><input data-k="category" list="cats" value="${esc(p.category)}" maxlength="40"></div>
+            <div class="field"><label>Preis (€)</label><input data-k="price" type="number" min="0" max="10000" step="0.01" value="${p.price}"></div>
+          </div>
+          <div class="row2">
+            <div class="field"><label>Beschreibung</label><input data-k="description" value="${esc(p.description)}" maxlength="400"></div>
+            <div class="field"><label>Bild-URL (https://…, leer = Illustration)</label><input data-k="image" type="url" value="${esc(p.image)}" maxlength="500"></div>
+          </div>
+          <div class="acts">
+            <label class="chk"><input type="checkbox" data-k="available" ${p.available !== false ? "checked" : ""}> Im Shop sichtbar</label>
+            <button class="del" type="button" data-del="${i}">Löschen</button>
+          </div>
+        </div>
+      </div>`).join("") || '<p class="note">Keine Produkte. Legen Sie ein neues Produkt an.</p>';
+  }
+
+  $("#list").addEventListener("input", (e) => {
+    const k = e.target.dataset.k, row = e.target.closest(".item"); if (!k || !row) return;
+    const p = list[+row.dataset.i];
+    p[k] = k === "available" ? e.target.checked : k === "price" ? e.target.value : e.target.value;
+    dirty = true;
+  });
+  $("#list").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-del]"); if (!b) return;
+    const p = list[+b.dataset.del];
+    if (confirm(`„${p.name || "Produkt"}“ wirklich löschen?`)) { list.splice(+b.dataset.del, 1); dirty = true; render(); note(); }
+  });
+  $("#add").onclick = () => {
+    list.unshift({ id: "p" + Date.now().toString(36), name: "Neues Produkt", category: list[0]?.category || "Pralinen", price: 9.9, description: "", image: "", available: true });
+    dirty = true; render(); note(); $("#list input").select();
+  };
+  $("#save").onclick = async () => {
+    note(); const b = $("#save"); b.disabled = true;
+    try {
+      list = await api("PUT", list.map((p) => ({ ...p, price: Number(String(p.price).replace(",", ".")) })));
+      dirty = false; render(); note("#ok", "Gespeichert. Die Änderungen sind jetzt im Shop sichtbar.");
+    } catch (e) { note("#err", e.message); } finally { b.disabled = false; }
+  };
+  $("#reset").onclick = async () => {
+    if (!confirm("Alle Produkte und Preise auf die Standardkollektion zurücksetzen? Eigene Änderungen gehen verloren.")) return;
+    try { list = await api("DELETE"); dirty = false; render(); note("#ok", "Standardkollektion wiederhergestellt."); } catch (e) { note("#err", e.message); }
+  };
+  $("#logout").onclick = () => { sessionStorage.removeItem("sr-admin"); pw = ""; location.reload(); };
+  $("#login").addEventListener("submit", (e) => { e.preventDefault(); pw = $("#pw").value; sessionStorage.setItem("sr-admin", pw); $("#loginErr").hidden = true; enter(); });
+  window.addEventListener("beforeunload", (e) => { if (dirty) { e.preventDefault(); e.returnValue = ""; } });
+  if (pw) enter();
+})();
+</script>
+</body>
+</html>

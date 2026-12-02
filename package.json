@@ -1,0 +1,8 @@
+{
+  "name": "sweet-royal",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Sweet Royal – Vorbestell-Shop (Netlify Functions, Netlify Blobs, Resend)",
+  "scripts": { "dev": "netlify dev" },
+  "dependencies": { "@netlify/blobs": "^8.1.0" }
+}

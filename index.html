@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sweet Royal – Luxus-Pralinen, Schokolade & Macarons vorbestellen</title>
+<meta name="description" content="Sweet Royal: handverlesene Pralinen, Schokoladen, Macarons und Geschenkboxen. Jetzt exklusiv vorbestellen.">
+<meta name="theme-color" content="#33070f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%2333070f' stroke='%23c8a04a' stroke-width='4'/%3E%3Cpath d='M28 62 L34 36 L44 50 L50 30 L56 50 L66 36 L72 62z' fill='%23ecd596'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs><linearGradient id="foil" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6e3a3"/><stop offset=".5" stop-color="#c8a04a"/><stop offset="1" stop-color="#a87a28"/></linearGradient></defs>
+ <symbol id="crest" viewBox="0 0 100 100">
+  <circle cx="50" cy="50" r="47" fill="#33070f" stroke="url(#foil)" stroke-width="3"/>
+  <circle cx="50" cy="50" r="41" fill="none" stroke="url(#foil)" stroke-width=".9"/>
+  <path d="M27 50 L31 27 L42 40 L50 22 L58 40 L69 27 L73 50 Z" fill="url(#foil)"/>
+  <rect x="27" y="52" width="46" height="5" rx="1.5" fill="url(#foil)"/>
+  <circle cx="31" cy="25" r="2.6" fill="url(#foil)"/><circle cx="50" cy="20" r="2.9" fill="url(#foil)"/><circle cx="69" cy="25" r="2.6" fill="url(#foil)"/>
+  <text x="50" y="79" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-weight="700" font-size="21" fill="url(#foil)" letter-spacing="2">SR</text>
+ </symbol>
+</svg>
+
+<header class="site">
+ <div class="wrap">
+  <a class="logo" href="#top" aria-label="Sweet Royal – Startseite">
+   <svg aria-hidden="true"><use href="#crest"/></svg>
+   <span><b>Sweet Royal</b><small>Confiserie</small></span>
+  </a>
+  <nav>
+   <a href="#shop">Kollektion</a>
+   <a href="#haus">Vorbestellung</a>
+   <button class="cartbtn" id="cartBtn" aria-controls="drawer" aria-expanded="false">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 8h14l-1.2 11H6.2L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+    <span class="t">Warenkorb</span><span class="n" id="cartCount" aria-live="polite">0</span>
+   </button>
+  </nav>
+ </div>
+</header>
+
+<main id="top">
+ <section class="hero">
+  <div class="wrap">
+   <div>
+    <h1>Süß wie<br>eine Krone.</h1>
+    <p>Handverlesene Pralinen, Schokoladen und Macarons – jetzt exklusiv vorbestellen.</p>
+    <div class="acts">
+     <a class="btn" href="#shop">Kollektion entdecken</a>
+     <button class="btn ghost" id="heroCart" type="button">Warenkorb öffnen</button>
+    </div>
+   </div>
+   <svg class="crest" viewBox="0 0 100 100" role="img" aria-label="Sweet Royal Wappen"><use href="#crest"/></svg>
+  </div>
+ </section>
+ <div class="rule" aria-hidden="true"></div>
+
+ <section class="shop" id="shop">
+  <div class="wrap">
+   <h2>Die Kollektion</h2>
+   <p class="lead">Legen Sie Ihre Favoriten in den Warenkorb und senden Sie Ihre Vorbestellung ab. Bezahlt wird nicht im Shop.</p>
+   <div class="tools">
+    <div class="search">
+     <label class="sr" for="q">Produkte suchen</label>
+     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+     <input id="q" type="search" placeholder="Pralinen, Macarons …" autocomplete="off">
+    </div>
+    <div class="chips" id="cats" role="group" aria-label="Kategorien"></div>
+   </div>
+   <div class="grid" id="grid" aria-live="polite"></div>
+  </div>
+ </section>
+
+ <section class="about" id="haus">
+  <div class="wrap">
+   <div>
+    <h2>Vorbestellen statt Schlange stehen.</h2>
+    <p>Wählen Sie Ihre Auswahl, hinterlassen Sie Name und E-Mail-Adresse und senden Sie die Vorbestellung ab. Sie erreicht uns sofort per E-Mail – ganz ohne Online-Zahlung.</p>
+   </div>
+   <ul class="facts">
+    <li><b>Keine Bezahlung im Shop</b>Es fallen beim Absenden keine Kosten an.</li>
+    <li><b>Ihre Wünsche zählen</b>Im Kommentarfeld nennen Sie uns Anlass, Allergien oder Grußtext.</li>
+    <li><b>Direkt bei uns</b>Ihre Vorbestellung landet ohne Umweg in unserem Postfach.</li>
+   </ul>
+  </div>
+ </section>
+</main>
+
+<footer>
+ <div class="wrap">
+  <span>© <span id="yr"></span> Sweet Royal</span>
+  <a href="/admin.html">Admin-Bereich</a>
+ </div>
+</footer>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Warenkorb" aria-hidden="true">
+ <header><h2 id="dTitle">Ihr Warenkorb</h2><button class="x" id="closeD" aria-label="Warenkorb schließen">×</button></header>
+ <div class="dbody">
+  <div id="cartView">
+   <ul class="lines" id="lines"></ul>
+   <p class="empty" id="cartEmpty">Ihr Warenkorb ist leer.<br>Stöbern Sie in der Kollektion.</p>
+   <div id="cartFoot">
+    <div class="totalrow"><span>Gesamtpreis</span><strong id="total">0,00 €</strong></div>
+    <button class="btn block" id="toForm" type="button">Zur Vorbestellung</button>
+   </div>
+  </div>
+  <form id="orderForm" hidden novalidate>
+   <div class="mini"><span id="miniCount"></span><strong id="miniTotal"></strong></div>
+   <div class="field"><label for="fName">Name</label><input id="fName" name="name" autocomplete="name" required maxlength="100"></div>
+   <div class="field"><label for="fMail">E-Mail-Adresse</label><input id="fMail" name="email" type="email" autocomplete="email" required maxlength="200"></div>
+   <div class="field"><label for="fCom">Kommentar <small>(optional)</small></label><textarea id="fCom" name="comment" maxlength="1000" placeholder="Anlass, Allergien, Grußtext …"></textarea></div>
+   <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+   <p class="hint">Dies ist eine Vorbestellung. Es wird keine Zahlung verlangt.</p>
+   <div class="alert" id="formErr" role="alert" hidden></div>
+   <div class="btnrow">
+    <button class="btn block" id="send" type="submit">Vorbestellung absenden</button>
+    <button class="btn ghost block" id="back" type="button">Zurück zum Warenkorb</button>
+   </div>
+  </form>
+ </div>
+</aside>
+
+<dialog id="done" aria-labelledby="doneT">
+ <div class="done">
+  <svg class="seal" viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="39"/><path d="M26 43l11 11 21-24"/></svg>
+  <h2 id="doneT">Vielen Dank!</h2>
+  <p id="doneMsg"></p>
+  <span class="ref" id="doneRef"></span>
+  <ul id="doneList"></ul>
+  <div class="tot"><span>Gesamtpreis</span><span id="doneTotal"></span></div>
+  <button class="btn" id="doneClose" type="button">Weiter stöbern</button>
+ </div>
+</dialog>
+
+<script src="/art.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>
